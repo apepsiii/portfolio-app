@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Console — NIBA Student Hosting</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #fafafa;
+        }
+        .preview-canvas {
+            background-color: #f1f5f9;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 18px 18px;
+        }
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.96) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-in { animation: modalIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        @keyframes toastIn {
+            from { opacity: 0; transform: translate(-50%, -12px) scale(0.96); }
+            to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+        }
+        @keyframes toastOut {
+            from { opacity: 1; transform: translate(-50%, 0) scale(1); }
+            to { opacity: 0; transform: translate(-50%, -12px) scale(0.96); }
+        }
+        .toast-enter { animation: toastIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .toast-leave { animation: toastOut 0.18s ease-in forwards; }
+    </style>
+</head>
+<body class="text-slate-900 min-h-screen font-sans antialiased selection:bg-emerald-100 selection:text-emerald-900">
+
+    <!-- Top Navigation -->
+    <header class="bg-white/85 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center shadow-xs">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                    </svg>
+                </div>
+                <div class="leading-tight">
+                    <span class="font-bold text-sm sm:text-base tracking-tight text-slate-900">NIBA <span class="text-slate-400 font-medium">Admin</span></span>
+                    <span class="hidden sm:block text-[11px] text-slate-500">Manajemen Portofolio Siswa</span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <a href="/lkpd" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-emerald-700 hover:text-emerald-800 bg-emerald-50 hover:bg-emerald-100/80 transition-colors">
+                    Halaman LKPD
+                </a>
+                <a href="/panel" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                    Portal Siswa
+                </a>
+                <button type="button" onclick="logout()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-red-600 hover:text-red-700 bg-red-50 hover:bg-red-100/80 border border-red-200/60 px-3.5 py-2 rounded-xl transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                    </svg>
+                    Keluar
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+        <!-- Title & Refresh -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+                <h1 class="text-2xl font-extrabold tracking-tight text-slate-900">Console Manajemen</h1>
+                <p class="mt-1 text-sm text-slate-500">Pantau, pratinjau, dan kelola seluruh halaman HTML serta pengumpulan LKPD siswa.</p>
+            </div>
+            <div class="flex items-center gap-2 self-start sm:self-auto">
+                <div class="inline-flex items-center bg-slate-200/70 p-1 rounded-xl">
+                    <button type="button" id="tabProjectsBtn" onclick="switchAdminTab('projects')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-xs transition-all">
+                        Proyek HTML <span id="tabProjectsCount" class="ml-1 font-mono text-[11px] text-slate-500">0</span>
+                    </button>
+                    <button type="button" id="tabLkpdBtn" onclick="switchAdminTab('lkpd')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">
+                        Jawaban LKPD <span id="tabLkpdCount" class="ml-1 font-mono text-[11px] text-emerald-600">0</span>
+                    </button>
+                </div>
+                <button type="button" id="refreshBtn" onclick="refreshData()"
+                    class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs sm:text-sm font-semibold text-slate-700 shadow-xs transition-all">
+                    <svg id="refreshIcon" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                    </svg>
+                    Muat Ulang
+                </button>
+            </div>
+        </div>
+
+        <div id="projectsSection" class="space-y-6">
+
+        <!-- KPI Stats Strip -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Proyek</p>
+                <div class="mt-2 flex items-baseline justify-between">
+                    <span id="statTotal" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 tabular-nums">0</span>
+                    <span class="text-xs font-medium text-slate-500">Halaman aktif</span>
+                </div>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Status Terbuka</p>
+                <div class="mt-2 flex items-baseline justify-between">
+                    <span id="statOpen" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-emerald-600 tabular-nums">0</span>
+                    <span class="inline-flex items-center gap-1 text-xs font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">Tanpa PIN</span>
+                </div>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Status Terkunci</p>
+                <div class="mt-2 flex items-baseline justify-between">
+                    <span id="statLocked" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-amber-600 tabular-nums">0</span>
+                    <span class="inline-flex items-center gap-1 text-xs font-medium text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">Dilindungi PIN</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table Card with Search & Filters -->
+        <div class="bg-white border border-slate-200/90 rounded-2xl shadow-[0_1px_3px_rgba(15,23,42,0.04)] overflow-hidden">
+            <!-- Filter Toolbar -->
+            <div class="p-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="relative flex-1 max-w-md">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                    <input type="text" id="searchInput" placeholder="Cari nama siswa atau slug URL..."
+                        class="w-full pl-10 pr-4 py-2 text-sm rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all">
+                </div>
+
+                <div class="flex items-center gap-2 self-start sm:self-auto">
+                    <div class="inline-flex items-center bg-slate-100 p-1 rounded-xl">
+                        <button type="button" data-filter="all" class="filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-xs transition-all">Semua</button>
+                        <button type="button" data-filter="open" class="filter-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-500 hover:text-slate-900 transition-all">Terbuka</button>
+                        <button type="button" data-filter="locked" class="filter-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-500 hover:text-slate-900 transition-all">Terkunci</button>
+                    </div>
+                    <span id="resultCount" class="text-xs font-mono text-slate-400 hidden md:inline">0 item</span>
+                </div>
+            </div>
+
+            <!-- Table -->
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-slate-100 text-sm">
+                    <thead class="bg-slate-50/70">
+                        <tr>
+                            <th scope="col" class="px-5 py-3.5 text-left text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Siswa</th>
+                            <th scope="col" class="px-5 py-3.5 text-left text-[11px] font-semibold text-slate-500 uppercase tracking-wider">URL Publik</th>
+                            <th scope="col" class="px-5 py-3.5 text-left text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Status</th>
+                            <th scope="col" class="px-5 py-3.5 text-left text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Diunggah</th>
+                            <th scope="col" class="px-5 py-3.5 text-right text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody" class="bg-white divide-y divide-slate-100"></tbody>
+                </table>
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="hidden flex-col items-center justify-center py-14 px-4 text-center">
+                <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mb-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
+                    </svg>
+                </div>
+                <h3 class="text-sm font-semibold text-slate-900">Tidak ada proyek ditemukan</h3>
+                <p id="emptyDesc" class="mt-1 text-xs text-slate-500">Belum ada siswa yang mengunggah file HTML.</p>
+            </div>
+        </div>
+        </div>
+
+        <!-- LKPD Submissions Section -->
+        <div id="lkpdSection" class="hidden space-y-6">
+            <div class="bg-white border border-slate-200/90 rounded-2xl shadow-[0_1px_3px_rgba(15,23,42,0.04)] overflow-hidden">
+                <div class="p-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="relative flex-1 max-w-md">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                        <input type="text" id="lkpdSearchInput" placeholder="Cari nama siswa, kelas, atau nama usaha..."
+                            class="w-full pl-10 pr-4 py-2 text-sm rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all">
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <select id="lkpdClassFilter" class="px-3 py-2 text-xs font-semibold rounded-xl border border-slate-200 bg-slate-50/70 focus:outline-none focus:ring-2 focus:ring-emerald-500/20">
+                            <option value="all">Semua Kelas</option>
+                            <option value="X PM">X PM</option>
+                            <option value="X MPLB">X MPLB</option>
+                            <option value="XI PM">XI PM</option>
+                            <option value="XI MPLB">XI MPLB</option>
+                            <option value="XII PM">XII PM</option>
+                            <option value="XII MPLB">XII MPLB</option>
+                        </select>
+                        <button type="button" onclick="exportLkpdCsv()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-emerald-600 text-white transition-colors">
+                            Export CSV
+                        </button>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-slate-100 text-sm">
+                        <thead class="bg-slate-50/70">
+                            <tr>
+                                <th class="px-5 py-3.5 text-left text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Siswa</th>
+                                <th class="px-5 py-3.5 text-left text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Kelas</th>
+                                <th class="px-5 py-3.5 text-left text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Usaha / Bisnis</th>
+                                <th class="px-5 py-3.5 text-left text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Link Portofolio</th>
+                                <th class="px-5 py-3.5 text-left text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Waktu Kirim</th>
+                                <th class="px-5 py-3.5 text-right text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lkpdTableBody" class="bg-white divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+
+                <div id="lkpdEmptyState" class="hidden flex-col items-center justify-center py-14 px-4 text-center">
+                    <h3 class="text-sm font-semibold text-slate-900">Belum ada kiriman LKPD</h3>
+                    <p class="mt-1 text-xs text-slate-500">Jawaban siswa dari halaman /lkpd akan tampil otomatis di sini.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- LKPD Detail Modal -->
+    <div id="lkpdDetailModal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true">
+        <div class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs" onclick="closeLkpdDetail()"></div>
+        <div class="fixed inset-0 z-10 flex items-center justify-center p-4">
+            <div class="w-full max-w-3xl max-h-[88vh] bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden flex flex-col modal-in">
+                <div class="px-5 py-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
+                    <div>
+                        <span id="lkpdModalClass" class="px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-semibold"></span>
+                        <h3 id="lkpdModalTitle" class="text-base font-bold text-slate-900 mt-1"></h3>
+                    </div>
+                    <button type="button" onclick="closeLkpdDetail()" class="text-slate-400 hover:text-slate-700 p-1.5 rounded-lg hover:bg-slate-200/70">
+                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+                <div id="lkpdModalBody" class="p-5 overflow-y-auto space-y-3 text-sm"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Preview Modal -->
+    <div id="previewModal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true">
+        <div class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs" onclick="closePreview()"></div>
+        <div class="fixed inset-0 z-10 flex items-center justify-center p-3 sm:p-6">
+            <div class="relative w-full max-w-6xl h-[88vh] bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden flex flex-col modal-in">
+                <!-- Modal Header -->
+                <div class="px-4 py-3 border-b border-slate-200 bg-slate-50/80 flex items-center justify-between gap-3 shrink-0">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-semibold shrink-0">Live</span>
+                        <span id="modalTitle" class="font-mono text-xs sm:text-sm font-medium text-slate-700 truncate"></span>
+                    </div>
+
+                    <div class="flex items-center gap-2 shrink-0">
+                        <div class="hidden sm:inline-flex items-center bg-slate-200/70 p-0.5 rounded-lg">
+                            <button type="button" onclick="setModalViewport('desktop')" id="mvDesktop" class="px-2.5 py-1 rounded-md text-xs font-medium bg-white text-slate-900 shadow-xs">Desktop</button>
+                            <button type="button" onclick="setModalViewport('mobile')" id="mvMobile" class="px-2.5 py-1 rounded-md text-xs font-medium text-slate-500 hover:text-slate-900">Mobile</button>
+                        </div>
+
+                        <a id="modalExternalLink" href="#" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-colors">
+                            Buka Tab
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                            </svg>
+                        </a>
+
+                        <button type="button" onclick="closePreview()" class="text-slate-400 hover:text-slate-700 p-1.5 rounded-lg hover:bg-slate-200/60 transition-colors" title="Tutup (Esc)">
+                            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Iframe Canvas -->
+                <div id="modalPreviewCanvas" class="flex-1 preview-canvas relative overflow-auto flex justify-center">
+                    <div id="iframeLoader" class="absolute inset-0 flex items-center justify-center text-xs font-medium text-slate-500">
+                        Memuat halaman...
+                    </div>
+                    <iframe id="adminPreviewFrame" class="w-full h-full border-0 relative z-10 bg-white transition-all duration-300" title="Preview Frame" onload="document.getElementById('iframeLoader').style.display='none'"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteModal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true">
+        <div class="fixed inset-0 bg-slate-900/45 backdrop-blur-xs" onclick="closeDeleteModal()"></div>
+        <div class="fixed inset-0 z-10 flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-md w-full p-6 modal-in">
+                <div class="flex items-start gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-red-50 border border-red-200 text-red-600 flex items-center justify-center shrink-0">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <h3 class="text-base font-bold text-slate-900">Hapus Proyek Permanen?</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                            Proyek milik <strong id="deleteTargetName" class="text-slate-800"></strong> (<code id="deleteTargetUrl" class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded"></code>) beserta file HTML-nya akan dihapus dari server.
+                        </p>
+                    </div>
+                </div>
+                <div class="mt-6 flex items-center justify-end gap-2.5">
+                    <button type="button" onclick="closeDeleteModal()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors">
+                        Batal
+                    </button>
+                    <button type="button" id="confirmDeleteBtn" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-red-600 hover:bg-red-700 disabled:opacity-60 transition-colors">
+                        Ya, Hapus
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Minimalist Toast -->
+    <div id="toastContainer" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 hidden">
+        <div id="toastContent" class="flex items-center gap-3 px-4 py-3 rounded-2xl shadow-lg border backdrop-blur-md">
+            <div id="toastIcon" class="inline-flex items-center justify-center shrink-0 w-7 h-7 rounded-lg"></div>
+            <div id="toastMessage" class="text-xs sm:text-sm font-medium pr-1"></div>
+        </div>
+    </div>
+
+    <script>
+        let projects = [];
+        let lkpdSubmissions = [];
+        let activeTab = 'projects';
+        let activeFilter = 'all';
+        let searchQuery = '';
+        let lkpdSearchQuery = '';
+        let lkpdClassFilter = 'all';
+        let pendingDeleteId = null;
+        let pendingDeleteType = 'project';
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function getInitials(name) {
+            const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+            if (parts.length === 0) return '?';
+            if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+            return (parts[0][0] + parts[1][0]).toUpperCase();
+        }
+
+        async function fetchProjects() {
+            const icon = document.getElementById('refreshIcon');
+            icon.classList.add('animate-spin');
+            try {
+                const response = await fetch('/api/projects');
+                if (!response.ok) throw new Error('Gagal mengambil data');
+                const data = await response.json();
+                projects = Array.isArray(data) ? data : [];
+                updateStats();
+                renderTable();
+            } catch (error) {
+                showToast('Gagal memuat data proyek dari server.', 'error');
+            } finally {
+                setTimeout(() => icon.classList.remove('animate-spin'), 250);
+            }
+        }
+
+        function updateStats() {
+            const total = projects.length;
+            const locked = projects.filter(p => p.is_locked).length;
+            const open = total - locked;
+            document.getElementById('statTotal').textContent = total;
+            document.getElementById('statOpen').textContent = open;
+            document.getElementById('statLocked').textContent = locked;
+            document.getElementById('tabProjectsCount').textContent = total;
+        }
+
+        function switchAdminTab(tab) {
+            activeTab = tab;
+            const pBtn = document.getElementById('tabProjectsBtn');
+            const lBtn = document.getElementById('tabLkpdBtn');
+            const pSec = document.getElementById('projectsSection');
+            const lSec = document.getElementById('lkpdSection');
+
+            if (tab === 'lkpd') {
+                pSec.classList.add('hidden');
+                lSec.classList.remove('hidden');
+                lBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-xs transition-all';
+                pBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all';
+            } else {
+                lSec.classList.add('hidden');
+                pSec.classList.remove('hidden');
+                pBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-xs transition-all';
+                lBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all';
+            }
+        }
+
+        async function fetchLKPD() {
+            try {
+                const res = await fetch('/api/lkpd');
+                if (!res.ok) throw new Error('Gagal mengambil data LKPD');
+                const data = await res.json();
+                lkpdSubmissions = Array.isArray(data) ? data : [];
+                document.getElementById('tabLkpdCount').textContent = lkpdSubmissions.length;
+                renderLkpdTable();
+            } catch {
+                showToast('Gagal memuat data LKPD dari server.', 'error');
+            }
+        }
+
+        function getFilteredLkpd() {
+            const q = lkpdSearchQuery.toLowerCase();
+            return lkpdSubmissions.filter(item => {
+                if (lkpdClassFilter !== 'all' && item.student_class !== lkpdClassFilter) return false;
+                if (q) {
+                    return (item.student_name || '').toLowerCase().includes(q)
+                        || (item.business_name || '').toLowerCase().includes(q)
+                        || (item.student_class || '').toLowerCase().includes(q);
+                }
+                return true;
+            });
+        }
+
+        function renderLkpdTable() {
+            const tbody = document.getElementById('lkpdTableBody');
+            const emptyState = document.getElementById('lkpdEmptyState');
+            const filtered = getFilteredLkpd();
+            tbody.innerHTML = '';
+
+            if (filtered.length === 0) {
+                emptyState.classList.remove('hidden');
+                emptyState.classList.add('flex');
+                return;
+            }
+            emptyState.classList.add('hidden');
+            emptyState.classList.remove('flex');
+
+            filtered.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-50/80 transition-colors';
+                const createdAt = item.created_at
+                    ? new Date(item.created_at).toLocaleString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+                    : '-';
+                const isUrl = /^https?:\/\//i.test(item.portfolio_url || '');
+                const urlCell = isUrl
+                    ? `<a href="${escapeHtml(item.portfolio_url)}" target="_blank" class="font-mono text-xs text-emerald-700 hover:underline break-all">${escapeHtml(item.portfolio_url)}</a>`
+                    : `<span class="font-mono text-xs text-slate-600">${escapeHtml(item.portfolio_url)}</span>`;
+
+                tr.innerHTML = `
+                    <td class="px-5 py-3.5 whitespace-nowrap font-semibold text-slate-900">${escapeHtml(item.student_name)}</td>
+                    <td class="px-5 py-3.5 whitespace-nowrap">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200/80">${escapeHtml(item.student_class)}</span>
+                    </td>
+                    <td class="px-5 py-3.5 whitespace-nowrap text-slate-700">${escapeHtml(item.business_name)}</td>
+                    <td class="px-5 py-3.5 max-w-xs truncate">${urlCell}</td>
+                    <td class="px-5 py-3.5 whitespace-nowrap text-xs text-slate-500 tabular-nums">${createdAt}</td>
+                    <td class="px-5 py-3.5 whitespace-nowrap text-right">
+                        <div class="inline-flex items-center gap-1.5">
+                            <button type="button" class="lkpd-detail-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200/80 transition-colors">Detail</button>
+                            <button type="button" class="lkpd-delete-btn text-slate-400 hover:text-red-600 hover:bg-red-50 p-1.5 rounded-lg transition-colors" title="Hapus Kiriman">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                </svg>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tr.querySelector('.lkpd-detail-btn').addEventListener('click', () => openLkpdDetail(item));
+                tr.querySelector('.lkpd-delete-btn').addEventListener('click', () => openDeleteLkpdModal(item));
+                tbody.appendChild(tr);
+            });
+        }
+
+        function openLkpdDetail(item) {
+            document.getElementById('lkpdModalClass').textContent = item.student_class;
+            document.getElementById('lkpdModalTitle').textContent = `${item.student_name} — ${item.business_name}`;
+            const rows = [
+                ['Nama File HTML', item.html_filename],
+                ['Link / Bukti Portofolio', item.portfolio_url],
+                ['Produk / Jasa', item.products],
+                ['Keunggulan / Benefit', item.benefits],
+                ['Alamat & Kontak', item.address_contact],
+                ['Prompt Gemini', item.gemini_prompt],
+            ];
+            document.getElementById('lkpdModalBody').innerHTML = rows.map(([lbl, val]) => {
+                const isUrl = lbl.includes('Link') && /^https?:\/\//i.test(val || '');
+                const body = isUrl
+                    ? `<a href="${escapeHtml(val)}" target="_blank" class="font-mono text-xs text-emerald-700 hover:underline break-all">${escapeHtml(val)}</a>`
+                    : `<div class="text-slate-800 whitespace-pre-wrap break-words text-xs sm:text-sm">${escapeHtml(val)}</div>`;
+                return `
+                    <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3.5">
+                        <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">${escapeHtml(lbl)}</div>
+                        ${body}
+                    </div>
+                `;
+            }).join('');
+            document.getElementById('lkpdDetailModal').classList.remove('hidden');
+        }
+
+        function closeLkpdDetail() {
+            document.getElementById('lkpdDetailModal').classList.add('hidden');
+        }
+
+        function exportLkpdCsv() {
+            const rows = getFilteredLkpd();
+            if (rows.length === 0) {
+                showToast('Tidak ada data LKPD untuk diekspor.', 'error');
+                return;
+            }
+            const headers = ['ID', 'Nama Siswa', 'Kelas', 'Nama Usaha', 'Produk/Jasa', 'Keunggulan', 'Alamat & Kontak', 'Prompt Gemini', 'Nama File HTML', 'Link Portofolio', 'Waktu Kirim'];
+            const csvEscape = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+            const lines = [headers.join(',')];
+            rows.forEach(r => {
+                lines.push([
+                    r.id, r.student_name, r.student_class, r.business_name, r.products,
+                    r.benefits, r.address_contact, r.gemini_prompt, r.html_filename, r.portfolio_url, r.created_at
+                ].map(csvEscape).join(','));
+            });
+            const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `rekap_lkpd_${new Date().toISOString().slice(0, 10)}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+        }
+
+        document.getElementById('lkpdSearchInput').addEventListener('input', (e) => {
+            lkpdSearchQuery = e.target.value.trim();
+            renderLkpdTable();
+        });
+        document.getElementById('lkpdClassFilter').addEventListener('change', (e) => {
+            lkpdClassFilter = e.target.value;
+            renderLkpdTable();
+        });
+
+        function getFilteredProjects() {
+            const q = searchQuery.toLowerCase();
+            return projects.filter(p => {
+                if (activeFilter === 'open' && p.is_locked) return false;
+                if (activeFilter === 'locked' && !p.is_locked) return false;
+                if (q) {
+                    const nameMatch = (p.name || '').toLowerCase().includes(q);
+                    const urlMatch = (p.url || '').toLowerCase().includes(q);
+                    return nameMatch || urlMatch;
+                }
+                return true;
+            });
+        }
+
+        function renderTable() {
+            const tbody = document.getElementById('tableBody');
+            const emptyState = document.getElementById('emptyState');
+            const emptyDesc = document.getElementById('emptyDesc');
+            const resultCount = document.getElementById('resultCount');
+
+            const filtered = getFilteredProjects();
+            resultCount.textContent = `${filtered.length} proyek`;
+            tbody.innerHTML = '';
+
+            if (filtered.length === 0) {
+                emptyState.classList.remove('hidden');
+                emptyState.classList.add('flex');
+                emptyDesc.textContent = projects.length === 0
+                    ? 'Belum ada siswa yang mengunggah file HTML.'
+                    : 'Coba ubah kata kunci pencarian atau filter status.';
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            emptyState.classList.remove('flex');
+
+            filtered.forEach(project => {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-50/80 transition-colors group';
+
+                const safeName = escapeHtml(project.name);
+                const safeUrl = escapeHtml(project.url);
+                const fullUrl = `${window.location.origin}/${encodeURIComponent(project.url)}`;
+                const initials = escapeHtml(getInitials(project.name));
+
+                const statusBadge = project.is_locked
+                    ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200/80">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                        Terkunci
+                       </span>`
+                    : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/80">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                        Terbuka
+                       </span>`;
+
+                const createdAt = project.created_at
+                    ? new Date(project.created_at).toLocaleString('id-ID', {
+                        day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+                    })
+                    : '-';
+
+                tr.innerHTML = `
+                    <td class="px-5 py-3.5 whitespace-nowrap">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-slate-100 border border-slate-200/80 text-slate-600 text-xs font-bold flex items-center justify-center shrink-0">
+                                ${initials}
+                            </div>
+                            <div>
+                                <div class="font-semibold text-slate-900">${safeName}</div>
+                                <div class="text-[11px] font-mono text-slate-400">#${project.id}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="px-5 py-3.5 whitespace-nowrap">
+                        <div class="inline-flex items-center gap-1.5">
+                            <a href="${fullUrl}" target="_blank" class="font-mono text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-100/80 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-200/60 hover:border-emerald-200 transition-colors">
+                                /${safeUrl}
+                            </a>
+                            <button type="button" class="copy-btn text-slate-400 hover:text-slate-700 p-1 rounded-md hover:bg-slate-100 transition-colors opacity-70 group-hover:opacity-100" title="Salin URL">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                </svg>
+                            </button>
+                        </div>
+                    </td>
+                    <td class="px-5 py-3.5 whitespace-nowrap">${statusBadge}</td>
+                    <td class="px-5 py-3.5 whitespace-nowrap text-xs text-slate-500 tabular-nums">${createdAt}</td>
+                    <td class="px-5 py-3.5 whitespace-nowrap text-right">
+                        <div class="inline-flex items-center gap-1.5">
+                            <button type="button" class="preview-btn inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200/80 transition-colors" title="Pratinjau">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                </svg>
+                                Preview
+                            </button>
+                            <button type="button" class="delete-btn text-slate-400 hover:text-red-600 hover:bg-red-50 p-1.5 rounded-lg transition-colors" title="Hapus Proyek">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                </svg>
+                            </button>
+                        </div>
+                    </td>
+                `;
+
+                tr.querySelector('.copy-btn').addEventListener('click', async () => {
+                    try {
+                        await navigator.clipboard.writeText(fullUrl);
+                        showToast(`URL /${project.url} disalin`, 'success');
+                    } catch {
+                        showToast('Gagal menyalin URL', 'error');
+                    }
+                });
+                tr.querySelector('.preview-btn').addEventListener('click', () => openPreview(project.url));
+                tr.querySelector('.delete-btn').addEventListener('click', () => openDeleteModal(project));
+
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Search & Filter Listeners
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            searchQuery = e.target.value.trim();
+            renderTable();
+        });
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-white', 'text-slate-900', 'shadow-xs');
+                    b.classList.add('text-slate-500');
+                });
+                btn.classList.add('bg-white', 'text-slate-900', 'shadow-xs');
+                btn.classList.remove('text-slate-500');
+                activeFilter = btn.dataset.filter;
+                renderTable();
+            });
+        });
+
+        // Preview Modal
+        const previewModal = document.getElementById('previewModal');
+        const adminPreviewFrame = document.getElementById('adminPreviewFrame');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalExternalLink = document.getElementById('modalExternalLink');
+        const iframeLoader = document.getElementById('iframeLoader');
+        const modalPreviewCanvas = document.getElementById('modalPreviewCanvas');
+
+        function openPreview(urlPath) {
+            const fullUrl = `${window.location.origin}/${encodeURIComponent(urlPath)}`;
+            modalTitle.textContent = `${window.location.host}/${urlPath}`;
+            modalExternalLink.href = fullUrl;
+            iframeLoader.style.display = 'flex';
+            setModalViewport('desktop');
+            adminPreviewFrame.src = fullUrl;
+            previewModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function setModalViewport(mode) {
+            const dBtn = document.getElementById('mvDesktop');
+            const mBtn = document.getElementById('mvMobile');
+            if (mode === 'mobile') {
+                modalPreviewCanvas.classList.add('p-4');
+                adminPreviewFrame.style.width = '390px';
+                adminPreviewFrame.classList.add('rounded-xl', 'shadow-md', 'border', 'border-slate-200');
+                mBtn.className = 'px-2.5 py-1 rounded-md text-xs font-medium bg-white text-slate-900 shadow-xs';
+                dBtn.className = 'px-2.5 py-1 rounded-md text-xs font-medium text-slate-500 hover:text-slate-900';
+            } else {
+                modalPreviewCanvas.classList.remove('p-4');
+                adminPreviewFrame.style.width = '100%';
+                adminPreviewFrame.classList.remove('rounded-xl', 'shadow-md', 'border', 'border-slate-200');
+                dBtn.className = 'px-2.5 py-1 rounded-md text-xs font-medium bg-white text-slate-900 shadow-xs';
+                mBtn.className = 'px-2.5 py-1 rounded-md text-xs font-medium text-slate-500 hover:text-slate-900';
+            }
+        }
+
+        function closePreview() {
+            previewModal.classList.add('hidden');
+            adminPreviewFrame.src = '';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Delete Modal
+        const deleteModal = document.getElementById('deleteModal');
+        const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+
+        function openDeleteModal(project) {
+            pendingDeleteType = 'project';
+            pendingDeleteId = project.id;
+            document.getElementById('deleteTargetName').textContent = project.name;
+            document.getElementById('deleteTargetUrl').textContent = `/${project.url}`;
+            deleteModal.classList.remove('hidden');
+        }
+
+        function openDeleteLkpdModal(item) {
+            pendingDeleteType = 'lkpd';
+            pendingDeleteId = item.id;
+            document.getElementById('deleteTargetName').textContent = `${item.student_name} (${item.student_class})`;
+            document.getElementById('deleteTargetUrl').textContent = item.business_name;
+            deleteModal.classList.remove('hidden');
+        }
+
+        function closeDeleteModal() {
+            pendingDeleteId = null;
+            deleteModal.classList.add('hidden');
+        }
+
+        confirmDeleteBtn.addEventListener('click', async () => {
+            if (!pendingDeleteId) return;
+            confirmDeleteBtn.disabled = true;
+            confirmDeleteBtn.textContent = 'Menghapus...';
+            try {
+                const endpoint = pendingDeleteType === 'lkpd'
+                    ? `/api/lkpd/${pendingDeleteId}`
+                    : `/api/projects/${pendingDeleteId}`;
+                const response = await fetch(endpoint, { method: 'DELETE' });
+                if (!response.ok) throw new Error('Gagal menghapus');
+                closeDeleteModal();
+                showToast(pendingDeleteType === 'lkpd' ? 'Kiriman LKPD berhasil dihapus.' : 'Proyek berhasil dihapus permanen.', 'success');
+                if (pendingDeleteType === 'lkpd') {
+                    fetchLKPD();
+                } else {
+                    fetchProjects();
+                }
+            } catch (error) {
+                showToast('Gagal menghapus data.', 'error');
+            } finally {
+                confirmDeleteBtn.disabled = false;
+                confirmDeleteBtn.textContent = 'Ya, Hapus';
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (!previewModal.classList.contains('hidden')) closePreview();
+                if (!deleteModal.classList.contains('hidden')) closeDeleteModal();
+                if (!document.getElementById('lkpdDetailModal').classList.contains('hidden')) closeLkpdDetail();
+            }
+        });
+
+        function refreshData() {
+            fetchProjects();
+            fetchLKPD();
+        }
+
+        // Toast
+        const toastContainer = document.getElementById('toastContainer');
+        const toastContent = document.getElementById('toastContent');
+        const toastIcon = document.getElementById('toastIcon');
+        const toastMessage = document.getElementById('toastMessage');
+        let toastTimeout;
+
+        function showToast(message, type = 'success') {
+            clearTimeout(toastTimeout);
+            toastMessage.textContent = message;
+
+            if (type === 'success') {
+                toastContent.className = 'flex items-center gap-3 px-4 py-3 rounded-2xl shadow-lg border bg-white/95 border-emerald-200 text-slate-800 backdrop-blur-md';
+                toastIcon.className = 'inline-flex items-center justify-center shrink-0 w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600';
+                toastIcon.innerHTML = '<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>';
+            } else {
+                toastContent.className = 'flex items-center gap-3 px-4 py-3 rounded-2xl shadow-lg border bg-white/95 border-red-200 text-slate-800 backdrop-blur-md';
+                toastIcon.className = 'inline-flex items-center justify-center shrink-0 w-7 h-7 rounded-lg bg-red-50 text-red-600';
+                toastIcon.innerHTML = '<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>';
+            }
+
+            toastContainer.classList.remove('hidden', 'toast-leave');
+            toastContainer.classList.add('toast-enter');
+            toastTimeout = setTimeout(() => {
+                toastContainer.classList.remove('toast-enter');
+                toastContainer.classList.add('toast-leave');
+                setTimeout(() => toastContainer.classList.add('hidden'), 180);
+            }, 3200);
+        }
+
+        window.onload = function() {
+            if (!sessionStorage.getItem('adminLoggedIn')) {
+                window.location.href = '/panel/login';
+                return;
+            }
+            fetchProjects();
+            fetchLKPD();
+        };
+
+        function logout() {
+            sessionStorage.removeItem('adminLoggedIn');
+            window.location.href = '/panel/login';
+        }
+    </script>
+</body>
+</html>

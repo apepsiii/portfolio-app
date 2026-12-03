@@ -1,0 +1,18 @@
+# Environment & local config (contains credentials)
+.env
+config.yaml
+
+# Databases & local uploaded student files
+*.sqlite
+*.sqlite3
+data/
+static/uploads/
+
+# Compiled binaries & build output
+*.exe
+dist/
+
+# Archives & local scratch/tool files
+*.zip
+test.html
+.kilo/

@@ -1,0 +1,19 @@
+# NIBA Portfolio Configuration
+# Copy this file to config.yaml and customize as needed
+
+server:
+  host: "0.0.0.0"
+  port: 8080
+
+database:
+  # Path relative to application directory or absolute path
+  path: "./data/database.sqlite"
+
+storage:
+  # Directory for uploaded HTML files (relative or absolute)
+  upload_dir: "./data/uploads"
+
+admin:
+  # CHANGE THESE DEFAULTS!
+  username: "admin"
+  password: "niba2024"

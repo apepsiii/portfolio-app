@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIBA Student Hosting — Publikasi Portofolio HTML</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #fafafa;
+            background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .preview-canvas {
+            background-color: #f8fafc;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 18px 18px;
+        }
+        @keyframes toastIn {
+            from { opacity: 0; transform: translate(-50%, -12px) scale(0.96); }
+            to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+        }
+        @keyframes toastOut {
+            from { opacity: 1; transform: translate(-50%, 0) scale(1); }
+            to { opacity: 0; transform: translate(-50%, -12px) scale(0.96); }
+        }
+        .toast-enter { animation: toastIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .toast-leave { animation: toastOut 0.18s ease-in forwards; }
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.96) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-in { animation: modalIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    </style>
+</head>
+<body class="text-slate-900 min-h-screen font-sans antialiased selection:bg-emerald-100 selection:text-emerald-900 flex flex-col">
+
+    <!-- Minimalist Top Navigation -->
+    <header class="sticky top-0 z-30 bg-white/80 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="/" class="flex items-center gap-3 group">
+                <div class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center shadow-sm group-hover:bg-emerald-600 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                    </svg>
+                </div>
+                <div class="leading-tight">
+                    <div class="font-bold text-sm sm:text-base tracking-tight text-slate-900">NIBA <span class="text-slate-400 font-medium">Hosting</span></div>
+                    <div class="text-[11px] text-slate-500 hidden sm:block">Static HTML Deployment Studio</div>
+                </div>
+            </a>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <span class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/70">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    Siap Publikasi
+                </span>
+                <a href="/lkpd" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-emerald-700 hover:text-emerald-800 bg-emerald-50 hover:bg-emerald-100/80 border border-emerald-200/70 transition-all">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    LKPD Tugas
+                </a>
+                <a href="/panel/login" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 bg-slate-100/80 hover:bg-slate-200/70 border border-slate-200/60 transition-all">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                    </svg>
+                    Admin Panel
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-[1380px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        <!-- Editorial Intro -->
+        <div class="mb-6 sm:mb-8 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+            <div>
+                <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-700 mb-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    SMK NIBA • Portofolio Siswa
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+                    Publikasikan Karya HTML Anda
+                </h1>
+                <p class="text-sm text-slate-500 mt-1.5 max-w-2xl">
+                    Unggah file <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200 text-slate-700">.html</code>, periksa tampilan desktop hingga mobile secara langsung, lalu bagikan tautan instan Anda.
+                </p>
+            </div>
+        </div>
+
+        <!-- 2-Column Studio Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- Left Column: Publish Form -->
+            <section class="lg:col-span-5 xl:col-span-4">
+                <div class="bg-white rounded-2xl border border-slate-200/90 shadow-[0_1px_3px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.03)] p-5 sm:p-6">
+                    <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
+                        <div>
+                            <h2 class="text-base font-bold text-slate-900">Konfigurasi Deploy</h2>
+                            <p class="text-xs text-slate-500 mt-0.5">Lengkapi detail sebelum publikasi</p>
+                        </div>
+                        <span class="text-[11px] font-mono font-medium px-2 py-1 rounded-md bg-slate-100 text-slate-600">HTML5</span>
+                    </div>
+
+                    <form id="uploadForm" class="space-y-5">
+                        <!-- Student Name -->
+                        <div>
+                            <label for="studentName" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Nama Lengkap</label>
+                            <input type="text" id="studentName" name="studentName" required placeholder="Contoh: Budi Santoso"
+                                class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 bg-slate-50/40 focus:bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all">
+                        </div>
+
+                        <!-- Custom URL -->
+                        <div>
+                            <div class="flex items-center justify-between mb-1.5">
+                                <label for="customUrl" class="block text-xs font-semibold uppercase tracking-wider text-slate-600">Custom URL</label>
+                                <span class="text-[11px] text-slate-400 font-mono">a-z, 0-9, -</span>
+                            </div>
+                            <div class="flex items-center rounded-xl border border-slate-200 bg-slate-50/60 focus-within:bg-white focus-within:ring-2 focus-within:ring-emerald-500/20 focus-within:border-emerald-500 transition-all overflow-hidden">
+                                <span id="hostPrefix" class="pl-3.5 pr-1 py-2.5 text-slate-400 font-mono text-xs whitespace-nowrap select-none">/</span>
+                                <input type="text" id="customUrl" name="customUrl" required pattern="[a-zA-Z0-9-]+" placeholder="tugas-budi"
+                                    class="w-full py-2.5 pr-3.5 bg-transparent focus:outline-none text-sm font-mono font-medium text-slate-900 placeholder:text-slate-400">
+                            </div>
+                            <p id="urlPreviewHint" class="mt-1.5 text-[11px] text-slate-400 font-mono truncate">
+                                Tautan: <span id="liveSlugText" class="text-slate-600 font-medium">...</span>
+                            </p>
+                        </div>
+
+                        <!-- Drag & Drop HTML File -->
+                        <div>
+                            <label for="htmlFile" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">File HTML</label>
+                            <div id="dropZone" class="relative group rounded-xl border-2 border-dashed border-slate-200 hover:border-emerald-400 bg-slate-50/50 hover:bg-emerald-50/30 transition-all p-5 text-center cursor-pointer">
+                                <input type="file" id="htmlFile" name="htmlFile" accept=".html,.htm" required
+                                    class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10">
+
+                                <div id="dropEmptyState">
+                                    <div class="w-10 h-10 rounded-xl bg-white border border-slate-200 shadow-xs flex items-center justify-center mx-auto mb-2.5 text-slate-500 group-hover:text-emerald-600 group-hover:border-emerald-200 transition-colors">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                                        </svg>
+                                    </div>
+                                    <p class="text-xs font-semibold text-slate-700">Klik untuk pilih atau seret file ke sini</p>
+                                    <p class="text-[11px] text-slate-400 mt-1">Mendukung format .html atau .htm</p>
+                                </div>
+
+                                <div id="dropSelectedState" class="hidden relative z-20">
+                                    <div class="flex items-center justify-between gap-3 bg-white border border-emerald-200 rounded-xl px-3.5 py-2.5 text-left shadow-xs">
+                                        <div class="flex items-center gap-2.5 min-w-0">
+                                            <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                                </svg>
+                                            </div>
+                                            <div class="min-w-0">
+                                                <p id="selectedFileName" class="text-xs font-semibold text-slate-800 truncate">index.html</p>
+                                                <p id="selectedFileSize" class="text-[11px] font-mono text-slate-400">0 KB</p>
+                                            </div>
+                                        </div>
+                                        <button type="button" id="clearFileBtn" class="text-xs font-medium text-slate-400 hover:text-red-600 px-2 py-1 rounded-lg hover:bg-red-50 transition-colors shrink-0">
+                                            Ganti
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Lock URL with PIN Switch -->
+                        <div class="rounded-xl border border-slate-200/90 bg-slate-50/60 p-4">
+                            <div class="flex items-center justify-between gap-3">
+                                <div>
+                                    <label for="lockUrl" class="text-sm font-semibold text-slate-800 cursor-pointer block">Proteksi PIN</label>
+                                    <p class="text-xs text-slate-500">Cegah orang lain menimpa URL ini</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                                    <input type="checkbox" id="lockUrl" name="lockUrl" class="sr-only peer">
+                                    <div class="w-10 h-6 bg-slate-200 rounded-full peer peer-focus:ring-2 peer-focus:ring-emerald-500/25 peer-checked:bg-emerald-600 transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-5 after:w-5 after:shadow-xs after:transition-all peer-checked:after:translate-x-4"></div>
+                                </label>
+                            </div>
+
+                            <div id="pinGroup" class="hidden mt-3.5 pt-3.5 border-t border-slate-200/80 transition-opacity duration-200">
+                                <label for="pin" class="block text-xs font-semibold text-slate-600 mb-1.5">PIN Keamanan (maks. 6 karakter)</label>
+                                <div class="relative">
+                                    <input type="password" id="pin" name="pin" placeholder="••••••" maxlength="6"
+                                        class="w-full px-3.5 py-2.5 pr-10 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-center tracking-[0.45em] font-mono text-sm">
+                                    <button type="button" id="togglePinBtn" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1 rounded-md" title="Tampilkan/Sembunyikan PIN">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" id="submitBtn"
+                            class="w-full py-3 px-4 bg-slate-900 hover:bg-emerald-600 disabled:opacity-60 disabled:cursor-not-allowed text-white text-sm font-semibold rounded-xl shadow-sm hover:shadow-md transition-all flex justify-center items-center gap-2">
+                            <svg id="submitIcon" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+                            </svg>
+                            <svg id="submitSpinner" class="hidden animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+                            </svg>
+                            <span id="submitText">Publikasikan Sekarang</span>
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Right Column: Live Browser Preview -->
+            <section class="lg:col-span-7 xl:col-span-8 flex flex-col">
+                <div class="bg-white rounded-2xl border border-slate-200/90 shadow-[0_1px_3px_rgba(15,23,42,0.04),0_8px_24px_rgba(15,23,42,0.03)] overflow-hidden flex flex-col h-[540px] lg:h-[670px]">
+                    <!-- Preview Toolbar -->
+                    <div class="px-4 py-2.5 border-b border-slate-200/80 bg-slate-50/70 flex items-center justify-between gap-3 shrink-0">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+                            </div>
+                            <div class="hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white border border-slate-200/80 text-xs font-mono text-slate-500 truncate max-w-xs">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>
+                                <span id="previewUrlBar" class="truncate">preview://local-file</span>
+                            </div>
+                        </div>
+
+                        <!-- Viewport Switcher -->
+                        <div class="flex items-center gap-1 bg-slate-200/60 p-1 rounded-lg">
+                            <button type="button" data-viewport="desktop" class="viewport-btn px-2.5 py-1 rounded-md text-xs font-medium bg-white text-slate-900 shadow-xs transition-all" title="Desktop">
+                                Desktop
+                            </button>
+                            <button type="button" data-viewport="tablet" class="viewport-btn px-2.5 py-1 rounded-md text-xs font-medium text-slate-500 hover:text-slate-900 transition-all" title="Tablet">
+                                Tablet
+                            </button>
+                            <button type="button" data-viewport="mobile" class="viewport-btn px-2.5 py-1 rounded-md text-xs font-medium text-slate-500 hover:text-slate-900 transition-all" title="Mobile">
+                                Mobile
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Preview Canvas -->
+                    <div class="flex-1 preview-canvas relative overflow-auto flex justify-center p-0 transition-all" id="previewCanvas">
+                        <!-- Empty Placeholder -->
+                        <div id="previewPlaceholder" class="absolute inset-0 flex flex-col items-center justify-center text-center px-6 z-0">
+                            <div class="w-14 h-14 rounded-2xl bg-white border border-slate-200 shadow-xs flex items-center justify-center mb-4 text-slate-400">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <p class="text-sm font-semibold text-slate-700">Pratinjau Langsung Siap</p>
+                            <p class="text-xs text-slate-400 mt-1 max-w-xs">Pilih atau seret file HTML di panel kiri untuk melihat hasil render sebelum dipublikasikan.</p>
+                        </div>
+
+                        <iframe id="previewFrame" title="Preview Area" class="w-full h-full relative z-10 hidden border-0 bg-white transition-all duration-300"></iframe>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Floating Minimalist Toast -->
+    <div id="toastContainer" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 hidden">
+        <div id="toastContent" class="flex items-center gap-3 px-4 py-3 rounded-2xl shadow-lg border backdrop-blur-md">
+            <div id="toastIcon" class="inline-flex items-center justify-center shrink-0 w-7 h-7 rounded-lg"></div>
+            <div id="toastMessage" class="text-xs sm:text-sm font-medium pr-1"></div>
+            <button type="button" onclick="hideToast()" class="text-slate-400 hover:text-slate-700 rounded-lg p-1 hover:bg-black/5 transition-colors">
+                <span class="sr-only">Tutup</span>
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="fixed inset-0 z-50 hidden">
+        <div class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs" onclick="closeSuccessModal()"></div>
+        <div class="fixed inset-0 flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-md w-full p-6 modal-in">
+                <div class="text-center">
+                    <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-600 mb-4">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">Berhasil Dipublikasikan</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1 mb-4">Halaman HTML Anda sudah aktif dan dapat diakses publik.</p>
+
+                    <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 mb-5">
+                        <a id="resultUrl" href="#" target="_blank" class="text-xs sm:text-sm font-mono text-emerald-700 hover:underline font-medium truncate"></a>
+                        <button type="button" id="copyResultBtn" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 shrink-0 transition-colors">
+                            Salin
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button type="button" onclick="closeSuccessModal()" class="py-2.5 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold rounded-xl transition-colors">
+                            Tutup
+                        </button>
+                        <a id="openResultBtn" href="#" target="_blank" class="py-2.5 px-4 bg-slate-900 hover:bg-emerald-600 text-white text-sm font-semibold rounded-xl transition-colors flex items-center justify-center gap-1.5">
+                            Buka Link
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Host & Live URL preview
+        const hostPrefix = document.getElementById('hostPrefix');
+        const customUrlInput = document.getElementById('customUrl');
+        const liveSlugText = document.getElementById('liveSlugText');
+        const previewUrlBar = document.getElementById('previewUrlBar');
+
+        hostPrefix.textContent = `${window.location.host}/`;
+        liveSlugText.textContent = `${window.location.origin}/...`;
+
+        customUrlInput.addEventListener('input', () => {
+            const val = customUrlInput.value.trim();
+            liveSlugText.textContent = val ? `${window.location.origin}/${val}` : `${window.location.origin}/...`;
+            previewUrlBar.textContent = val ? `${window.location.host}/${val}` : 'preview://local-file';
+        });
+
+        // PIN Lock Toggle & Visibility
+        const lockUrlCheckbox = document.getElementById('lockUrl');
+        const pinGroup = document.getElementById('pinGroup');
+        const pinInput = document.getElementById('pin');
+        const togglePinBtn = document.getElementById('togglePinBtn');
+
+        lockUrlCheckbox.addEventListener('change', function() {
+            if (this.checked) {
+                pinGroup.classList.remove('hidden');
+                pinInput.required = true;
+                setTimeout(() => pinInput.focus(), 50);
+            } else {
+                pinGroup.classList.add('hidden');
+                pinInput.required = false;
+                pinInput.value = '';
+                pinInput.type = 'password';
+            }
+        });
+
+        togglePinBtn.addEventListener('click', () => {
+            pinInput.type = pinInput.type === 'password' ? 'text' : 'password';
+        });
+
+        // File Input & Drag-and-Drop
+        const htmlFileInput = document.getElementById('htmlFile');
+        const dropZone = document.getElementById('dropZone');
+        const dropEmptyState = document.getElementById('dropEmptyState');
+        const dropSelectedState = document.getElementById('dropSelectedState');
+        const selectedFileName = document.getElementById('selectedFileName');
+        const selectedFileSize = document.getElementById('selectedFileSize');
+        const clearFileBtn = document.getElementById('clearFileBtn');
+        const previewFrame = document.getElementById('previewFrame');
+        const previewPlaceholder = document.getElementById('previewPlaceholder');
+
+        function formatBytes(bytes) {
+            if (bytes < 1024) return `${bytes} B`;
+            if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+            return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+        }
+
+        function handleFileSelection(file) {
+            if (!file) {
+                resetPreview();
+                return;
+            }
+            const fileName = file.name.toLowerCase();
+            if (!fileName.endsWith('.html') && !fileName.endsWith('.htm')) {
+                showToast('Harap pilih file berekstensi .html atau .htm', 'error');
+                htmlFileInput.value = '';
+                resetPreview();
+                return;
+            }
+
+            selectedFileName.textContent = file.name;
+            selectedFileSize.textContent = formatBytes(file.size);
+            dropEmptyState.classList.add('hidden');
+            dropSelectedState.classList.remove('hidden');
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                previewPlaceholder.classList.add('hidden');
+                previewFrame.classList.remove('hidden');
+                previewFrame.srcdoc = e.target.result;
+                showToast('Pratinjau HTML berhasil dimuat', 'success');
+            };
+            reader.readAsText(file);
+        }
+
+        htmlFileInput.addEventListener('change', (e) => handleFileSelection(e.target.files[0]));
+
+        clearFileBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            htmlFileInput.value = '';
+            resetPreview();
+        });
+
+        ['dragenter', 'dragover'].forEach(evt => {
+            dropZone.addEventListener(evt, (e) => {
+                e.preventDefault();
+                dropZone.classList.add('border-emerald-500', 'bg-emerald-50/40');
+            });
+        });
+
+        ['dragleave', 'drop'].forEach(evt => {
+            dropZone.addEventListener(evt, (e) => {
+                e.preventDefault();
+                dropZone.classList.remove('border-emerald-500', 'bg-emerald-50/40');
+            });
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            const file = e.dataTransfer?.files?.[0];
+            if (file) {
+                const dt = new DataTransfer();
+                dt.items.add(file);
+                htmlFileInput.files = dt.files;
+                handleFileSelection(file);
+            }
+        });
+
+        function resetPreview() {
+            previewFrame.srcdoc = '';
+            previewFrame.classList.add('hidden');
+            previewPlaceholder.classList.remove('hidden');
+            dropEmptyState.classList.remove('hidden');
+            dropSelectedState.classList.add('hidden');
+        }
+
+        // Viewport Switcher
+        const viewportBtns = document.querySelectorAll('.viewport-btn');
+        const previewCanvas = document.getElementById('previewCanvas');
+
+        viewportBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                viewportBtns.forEach(b => {
+                    b.classList.remove('bg-white', 'text-slate-900', 'shadow-xs');
+                    b.classList.add('text-slate-500');
+                });
+                btn.classList.add('bg-white', 'text-slate-900', 'shadow-xs');
+                btn.classList.remove('text-slate-500');
+
+                const mode = btn.dataset.viewport;
+                if (mode === 'desktop') {
+                    previewCanvas.classList.remove('p-4');
+                    previewFrame.style.width = '100%';
+                    previewFrame.classList.remove('rounded-xl', 'shadow-md', 'border', 'border-slate-200');
+                } else if (mode === 'tablet') {
+                    previewCanvas.classList.add('p-4');
+                    previewFrame.style.width = '768px';
+                    previewFrame.classList.add('rounded-xl', 'shadow-md', 'border', 'border-slate-200');
+                } else {
+                    previewCanvas.classList.add('p-4');
+                    previewFrame.style.width = '390px';
+                    previewFrame.classList.add('rounded-xl', 'shadow-md', 'border', 'border-slate-200');
+                }
+            });
+        });
+
+        // Submit Form
+        const uploadForm = document.getElementById('uploadForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const submitIcon = document.getElementById('submitIcon');
+        const submitSpinner = document.getElementById('submitSpinner');
+        const submitText = document.getElementById('submitText');
+
+        function setSubmitting(loading) {
+            submitBtn.disabled = loading;
+            submitIcon.classList.toggle('hidden', loading);
+            submitSpinner.classList.toggle('hidden', !loading);
+            submitText.textContent = loading ? 'Mempublikasikan...' : 'Publikasikan Sekarang';
+        }
+
+        uploadForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const formData = new FormData(uploadForm);
+            const url = (formData.get('customUrl') || '').trim();
+
+            setSubmitting(true);
+            try {
+                const response = await fetch('/api/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    const fullUrl = `${window.location.origin}/${url}`;
+                    document.getElementById('resultUrl').href = fullUrl;
+                    document.getElementById('resultUrl').textContent = fullUrl;
+                    document.getElementById('openResultBtn').href = fullUrl;
+                    document.getElementById('successModal').classList.remove('hidden');
+
+                    uploadForm.reset();
+                    resetPreview();
+                    pinGroup.classList.add('hidden');
+                    lockUrlCheckbox.checked = false;
+                    liveSlugText.textContent = `${window.location.origin}/...`;
+                    previewUrlBar.textContent = 'preview://local-file';
+                } else {
+                    showToast(result.message || 'Terjadi kesalahan saat mengunggah.', 'error');
+                }
+            } catch (error) {
+                showToast('Gagal terhubung ke server. Pastikan backend berjalan.', 'error');
+            } finally {
+                setSubmitting(false);
+            }
+        });
+
+        // Copy Result URL
+        document.getElementById('copyResultBtn').addEventListener('click', async function() {
+            const url = document.getElementById('resultUrl').textContent;
+            try {
+                await navigator.clipboard.writeText(url);
+                this.textContent = 'Tersalin!';
+                setTimeout(() => { this.textContent = 'Salin'; }, 1800);
+            } catch {
+                showToast('Gagal menyalin URL', 'error');
+            }
+        });
+
+        // Toast System
+        const toastContainer = document.getElementById('toastContainer');
+        const toastContent = document.getElementById('toastContent');
+        const toastIcon = document.getElementById('toastIcon');
+        const toastMessage = document.getElementById('toastMessage');
+        let toastTimeout;
+
+        function showToast(message, type = 'success') {
+            clearTimeout(toastTimeout);
+            toastMessage.textContent = message;
+
+            if (type === 'success') {
+                toastContent.className = 'flex items-center gap-3 px-4 py-3 rounded-2xl shadow-lg border bg-white/95 border-emerald-200 text-slate-800 backdrop-blur-md';
+                toastIcon.className = 'inline-flex items-center justify-center shrink-0 w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600';
+                toastIcon.innerHTML = '<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>';
+            } else {
+                toastContent.className = 'flex items-center gap-3 px-4 py-3 rounded-2xl shadow-lg border bg-white/95 border-red-200 text-slate-800 backdrop-blur-md';
+                toastIcon.className = 'inline-flex items-center justify-center shrink-0 w-7 h-7 rounded-lg bg-red-50 text-red-600';
+                toastIcon.innerHTML = '<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>';
+            }
+
+            toastContainer.classList.remove('hidden', 'toast-leave');
+            toastContainer.classList.add('toast-enter');
+            toastTimeout = setTimeout(hideToast, 3800);
+        }
+
+        function hideToast() {
+            toastContainer.classList.remove('toast-enter');
+            toastContainer.classList.add('toast-leave');
+            setTimeout(() => toastContainer.classList.add('hidden'), 180);
+        }
+
+        function closeSuccessModal() {
+            document.getElementById('successModal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

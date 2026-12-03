@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 — Halaman Lagi Nongkrong di Kantin | NIBA Hosting</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #fafafa;
+            background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+        .float-slow { animation: floatSlow 3.5s ease-in-out infinite; }
+    </style>
+</head>
+<body class="text-slate-900 min-h-screen font-sans antialiased flex flex-col justify-between p-4 sm:p-6 selection:bg-emerald-100 selection:text-emerald-900">
+
+    <!-- Top Minimal Bar -->
+    <header class="max-w-3xl w-full mx-auto pt-2 flex items-center justify-between">
+        <a href="/" class="inline-flex items-center gap-2.5 group">
+            <div class="w-8 h-8 rounded-xl bg-slate-900 text-white flex items-center justify-center group-hover:bg-emerald-600 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                </svg>
+            </div>
+            <span class="font-bold text-sm tracking-tight text-slate-900">NIBA <span class="text-slate-400 font-medium">Hosting</span></span>
+        </a>
+        <span class="font-mono text-[11px] font-medium px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-500">
+            ERR_HALAMAN_GHOIB
+        </span>
+    </header>
+
+    <!-- Main 404 Card -->
+    <main class="max-w-xl w-full mx-auto my-auto py-8">
+        <div class="bg-white rounded-3xl border border-slate-200/90 shadow-[0_1px_3px_rgba(15,23,42,0.04),0_16px_40px_rgba(15,23,42,0.05)] p-7 sm:p-10 text-center">
+            <!-- Status Pill -->
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200/80 text-amber-800 text-xs font-mono font-semibold mb-6">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-ping"></span>
+                HTTP 404 • NOT FOUND
+            </div>
+
+            <!-- Big Minimal Numeral -->
+            <div class="float-slow select-none mb-4">
+                <span class="text-7xl sm:text-8xl font-extrabold tracking-tighter text-slate-900">4</span><span class="text-7xl sm:text-8xl font-extrabold tracking-tighter text-emerald-500">0</span><span class="text-7xl sm:text-8xl font-extrabold tracking-tighter text-slate-900">4</span>
+            </div>
+
+            <!-- Funny Headline & Copy -->
+            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">
+                Halamannya Hilang, Kayaknya Lagi ke Kantin.
+            </h1>
+            <p class="text-sm text-slate-500 mt-3 leading-relaxed">
+                Kami sudah cari sampai ke folder <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200 text-slate-700">Downloads</code>, tanya ke Gemini, sampai cek kolong meja lab komputer — tapi URL yang kamu tuju beneran nggak ketemu.
+            </p>
+
+            <!-- Terminal Diagnostic Box -->
+            <div class="mt-6 text-left rounded-2xl bg-slate-50 border border-slate-200/80 p-4 font-mono text-xs space-y-1.5">
+                <div class="flex items-center justify-between text-slate-400 pb-2 mb-2 border-b border-slate-200/70">
+                    <span>diagnosa-server.log</span>
+                    <button type="button" id="excuseBtn" class="text-emerald-700 hover:text-emerald-800 font-semibold hover:underline">
+                        Ganti Alasan
+                    </button>
+                </div>
+                <p class="text-slate-600"><span class="text-slate-400">url_tujuan :</span> <span id="requestedPath" class="text-slate-900 font-medium break-all">/unknown</span></p>
+                <p class="text-slate-600"><span class="text-slate-400">status     :</span> <span class="text-amber-700 font-medium">hilang tanpa surat izin</span></p>
+                <p class="text-slate-600"><span class="text-slate-400">alasan     :</span> <span id="excuseText" class="text-slate-700">Mungkin typo ngetik link, atau siswanya lupa klik tombol Publish.</span></p>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="mt-7 flex flex-col sm:flex-row items-center justify-center gap-2.5">
+                <a href="/" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-emerald-600 text-white text-sm font-semibold shadow-xs transition-all inline-flex items-center justify-center gap-2">
+                    Pulang ke Portal
+                </a>
+                <a href="/lkpd" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200/80 text-sm font-semibold transition-all inline-flex items-center justify-center">
+                    Buka Halaman LKPD
+                </a>
+                <button type="button" onclick="history.back()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition-all">
+                    Mundur Aja
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="text-center text-xs text-slate-400 pb-2">
+        SMK NIBA Business School Bogor • Jangan panik, coba cek ulang huruf besar-kecil URL-nya.
+    </footer>
+
+    <script>
+        document.getElementById('requestedPath').textContent = window.location.pathname || '/';
+
+        const excuses = [
+            'Mungkin typo ngetik link, atau siswanya lupa klik tombol Publish.',
+            'Halaman ini masih berupa niat baik di kepala, belum jadi file .html.',
+            'Gemini udah kasih kode, tapi lupa di-save sebelum bel istirahat bunyi.',
+            'Link-nya mungkin sudah lulus duluan atau lagi ngopi bareng server.',
+            'Kayaknya salah satu huruf di URL-nya kepeleset pas ngetik buru-buru.'
+        ];
+        let idx = 0;
+        document.getElementById('excuseBtn').addEventListener('click', () => {
+            idx = (idx + 1) % excuses.length;
+            document.getElementById('excuseText').textContent = excuses[idx];
+        });
+    </script>
+</body>
+</html>

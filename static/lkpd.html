@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LKPD Ujian Praktik Koding &amp; KA — SMK NIBA Business School Bogor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #fafafa;
+            background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        @keyframes toastIn {
+            from { opacity: 0; transform: translate(-50%, -12px) scale(0.96); }
+            to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+        }
+        @keyframes toastOut {
+            from { opacity: 1; transform: translate(-50%, 0) scale(1); }
+            to { opacity: 0; transform: translate(-50%, -12px) scale(0.96); }
+        }
+        .toast-enter { animation: toastIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .toast-leave { animation: toastOut 0.18s ease-in forwards; }
+
+        @media print {
+            body {
+                background: #ffffff !important;
+                background-image: none !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only-full {
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+            }
+        }
+    </style>
+</head>
+<body class="text-slate-900 min-h-screen font-sans antialiased selection:bg-emerald-100 selection:text-emerald-900">
+
+    <!-- Top Navigation -->
+    <header class="no-print sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <a href="/lkpd" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center shadow-xs group-hover:bg-emerald-600 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                </div>
+                <div class="leading-tight">
+                    <div class="font-bold text-sm tracking-tight text-slate-900">LKPD <span class="text-slate-400 font-medium">Ujian Praktik</span></div>
+                    <div class="text-[11px] text-slate-500 hidden sm:block">SMK NIBA Business School Bogor</div>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-1 bg-slate-100/80 p-1 rounded-xl border border-slate-200/60">
+                <a href="#instruksi" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-white transition-all">Instruksi</a>
+                <a href="#rubrik" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-white transition-all">Rubrik</a>
+                <a href="#form-lkpd" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-white transition-all">Form Pengumpulan</a>
+            </nav>
+
+            <div class="flex items-center gap-2">
+                <a href="/panel" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-emerald-600 text-white shadow-xs transition-all">
+                    Portal Upload
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-8">
+
+        <!-- 1. Official Exam Identity Header Card -->
+        <section class="bg-white rounded-2xl border border-slate-200/90 shadow-[0_1px_3px_rgba(15,23,42,0.04),0_10px_28px_rgba(15,23,42,0.03)] overflow-hidden print-only-full">
+            <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 px-6 sm:px-8 py-6 text-white relative">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-amber-300">Yayasan Puri Yatim Majlis Fisra</p>
+                        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight mt-1">SMK NIBA Business School Bogor</h1>
+                        <p class="text-xs text-slate-300 mt-1">Jl. Dreded 3, Kel. Empang, Kec. Bogor Selatan, Kota Bogor - 16132</p>
+                    </div>
+                    <div class="inline-flex flex-col sm:items-end shrink-0">
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-400/15 text-amber-200 border border-amber-400/30">
+                            SAS Ganjil 2026/2027
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="px-6 sm:px-8 py-5 border-b border-slate-100 bg-slate-50/50">
+                <h2 class="text-lg sm:text-xl font-bold text-slate-900">Sumatif Akhir Semester Ganjil — Tahun Pelajaran 2026/2027</h2>
+                <p class="text-sm font-medium text-emerald-700 mt-0.5">Lembar Kerja Peserta Didik (LKPD) — Ujian Praktik</p>
+            </div>
+
+            <div class="px-6 sm:px-8 py-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
+                <div class="rounded-xl bg-slate-50/80 border border-slate-200/70 px-4 py-3">
+                    <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Mata Pelajaran</span>
+                    <span class="font-semibold text-slate-800 mt-0.5 block">Koding &amp; Kecerdasan Artifisial</span>
+                </div>
+                <div class="rounded-xl bg-slate-50/80 border border-slate-200/70 px-4 py-3">
+                    <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Kelas / Komp. Keahlian</span>
+                    <span class="font-semibold text-slate-800 mt-0.5 block">XI / MPLB - PM</span>
+                </div>
+                <div class="rounded-xl bg-slate-50/80 border border-slate-200/70 px-4 py-3">
+                    <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Hari / Tanggal</span>
+                    <span class="font-semibold text-slate-800 mt-0.5 block">Jum'at, 4 Desember 2026</span>
+                </div>
+                <div class="rounded-xl bg-slate-50/80 border border-slate-200/70 px-4 py-3">
+                    <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Waktu</span>
+                    <span class="font-semibold text-slate-800 mt-0.5 block">07.00 - 10.00 / 13.00 - 16.00 WIB</span>
+                </div>
+                <div class="rounded-xl bg-slate-50/80 border border-slate-200/70 px-4 py-3 sm:col-span-2">
+                    <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400">Guru Mata Pelajaran</span>
+                    <span class="font-semibold text-slate-800 mt-0.5 block">Muhamad Saepurahman, S.E.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Instructions Section -->
+        <section id="instruksi" class="space-y-6 scroll-mt-20">
+
+            <!-- A, B, C Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- A. Tujuan & C. Studi Kasus -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+                        <div class="flex items-center gap-2.5 mb-3">
+                            <span class="w-7 h-7 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold flex items-center justify-center">A</span>
+                            <h3 class="text-base font-bold text-slate-900">Tujuan Praktik</h3>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Peserta didik mampu memanfaatkan kecerdasan artifisial (<strong class="text-slate-900">Gemini</strong>) melalui teknik <em>prompt engineering</em> untuk merancang, menguji, dan mendiseminasikan sebuah <strong class="text-slate-900">website/aplikasi profil usaha</strong> dalam format <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">HTML</code> yang bermanfaat membantu promosi usaha atau bisnis di lingkungan sekitar.
+                        </p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+                        <div class="flex items-center gap-2.5 mb-3">
+                            <span class="w-7 h-7 rounded-lg bg-amber-50 border border-amber-200 text-amber-700 text-xs font-bold flex items-center justify-center">C</span>
+                            <h3 class="text-base font-bold text-slate-900">Studi Kasus</h3>
+                        </div>
+                        <div class="space-y-3 text-sm text-slate-600 leading-relaxed">
+                            <p>
+                                Di era digital, masih banyak pelaku usaha atau UMKM di sekitar lingkungan sekolah maupun tempat tinggal (seperti warung makan, kedai minuman, toko kelontong, jasa jahit, laundry, bengkel, atau usaha rumahan) yang belum memiliki media informasi digital resmi. Akibatnya, masyarakat sekitar kesulitan mengetahui produk yang dijual, keunggulannya, maupun kontak pemesanannya.
+                            </p>
+                            <p class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-slate-700">
+                                Sebagai peserta didik <strong>Koding &amp; Kecerdasan Artifisial</strong>, Anda ditugaskan membantu <strong>1 (satu) usaha atau bisnis nyata di sekitar Anda</strong> dengan membuatkan <strong>website profil usaha</strong> menggunakan <strong>Gemini</strong>, mengunduhnya dalam bentuk file <strong>HTML (<code class="font-mono text-xs">.html</code>)</strong>, dan mengunggahnya ke portal portofolio sekolah.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- B. Alat dan Bahan -->
+                <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200/90 p-6 shadow-[0_1px_2px_rgba(15,23,42,0.03)] flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2.5 mb-4">
+                            <span class="w-7 h-7 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold flex items-center justify-center">B</span>
+                            <h3 class="text-base font-bold text-slate-900">Alat dan Bahan</h3>
+                        </div>
+                        <ol class="space-y-3 text-sm text-slate-600">
+                            <li class="flex items-start gap-3">
+                                <span class="w-5 h-5 rounded-full bg-slate-100 text-slate-700 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                                <span>Komputer, laptop, atau gawai yang terhubung ke jaringan internet.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="w-5 h-5 rounded-full bg-slate-100 text-slate-700 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                                <span>Akun <strong class="text-slate-800">Gemini</strong> untuk merancang dan menghasilkan kode website.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="w-5 h-5 rounded-full bg-slate-100 text-slate-700 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                                <span>Peramban web (<em>browser</em>) untuk menguji tampilan dan fungsi file <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">.html</code>.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="w-5 h-5 rounded-full bg-slate-100 text-slate-700 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">4</span>
+                                <span>
+                                    Portal unggah karya portofolio:
+                                    <a href="https://portfolio.osisniba.my.id" target="_blank" class="font-mono text-xs text-emerald-700 hover:underline font-medium break-all block mt-1">https://portfolio.osisniba.my.id</a>
+                                </span>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <div class="no-print mt-6 pt-5 border-t border-slate-100 space-y-2.5">
+                        <p class="text-xs font-semibold text-slate-500">Tautan Cepat Pengerjaan</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <a href="/panel" target="_blank" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors">
+                                Portal Aplikasi Ini
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                                </svg>
+                            </a>
+                            <a href="https://portfolio.osisniba.my.id" target="_blank" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors">
+                                portfolio.osisniba.my.id
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- D. Langkah Kerja -->
+            <div class="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+                <div class="flex items-center gap-2.5 mb-6">
+                    <span class="w-7 h-7 rounded-lg bg-slate-900 text-white text-xs font-bold flex items-center justify-center">D</span>
+                    <h3 class="text-base sm:text-lg font-bold text-slate-900">Langkah Kerja</h3>
+                </div>
+
+                <div class="space-y-5">
+                    <!-- Step 1 -->
+                    <div class="flex gap-4">
+                        <div class="flex flex-col items-center">
+                            <span class="w-7 h-7 rounded-full bg-emerald-600 text-white text-xs font-bold flex items-center justify-center shrink-0">1</span>
+                            <div class="w-px flex-1 bg-slate-200 my-2"></div>
+                        </div>
+                        <div class="pb-4 flex-1">
+                            <h4 class="text-sm font-bold text-slate-900">Tahap 1 — Observasi &amp; Pendataan Usaha Lokal</h4>
+                            <p class="text-sm text-slate-600 mt-1">Pilih 1 usaha/bisnis nyata di sekitar rumah atau sekolah. Kumpulkan data wajib berikut:</p>
+                            <ul class="mt-2.5 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700">
+                                <li class="bg-slate-50 border border-slate-200/70 rounded-xl px-3 py-2">• Nama Bisnis / Usaha</li>
+                                <li class="bg-slate-50 border border-slate-200/70 rounded-xl px-3 py-2">• Produk / Jasa (min. 3 contoh &amp; kisaran harga)</li>
+                                <li class="bg-slate-50 border border-slate-200/70 rounded-xl px-3 py-2">• Keunggulan / Benefit Usaha</li>
+                                <li class="bg-slate-50 border border-slate-200/70 rounded-xl px-3 py-2">• Alamat Lengkap &amp; Kontak (WA / IG / Jam Buka)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="flex gap-4">
+                        <div class="flex flex-col items-center">
+                            <span class="w-7 h-7 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center shrink-0">2</span>
+                            <div class="w-px flex-1 bg-slate-200 my-2"></div>
+                        </div>
+                        <div class="pb-4 flex-1">
+                            <h4 class="text-sm font-bold text-slate-900">Tahap 2 — Penyusunan Prompt di Gemini</h4>
+                            <p class="text-sm text-slate-600 mt-1">Buka Gemini dan susun <em>prompt</em> yang terstruktur untuk menghasilkan kode website satu file HTML lengkap (CSS &amp; JavaScript tertanam di dalam HTML), modern, responsif, serta memuat seluruh data bisnis di atas.</p>
+
+                            <div class="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                                <div class="flex items-center justify-between gap-2 mb-2">
+                                    <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Contoh Kerangka Prompt</span>
+                                    <button type="button" id="copyPromptTemplateBtn" class="no-print px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-colors">
+                                        Salin Contoh Prompt
+                                    </button>
+                                </div>
+                                <p id="promptTemplateText" class="text-xs sm:text-sm text-slate-700 font-mono leading-relaxed">Bertindaklah sebagai web developer profesional. Buatkan website profil usaha UMKM yang modern, responsif, dan menarik dalam satu file HTML lengkap. Gunakan data berikut: Nama Bisnis [...], Produk/Jasa [...], Keunggulan/Benefit [...], Alamat &amp; Kontak [...]. Sertakan bagian Hero, Tentang &amp; Keunggulan, Katalog Produk, dan tombol hubungi via WhatsApp.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="flex gap-4">
+                        <div class="flex flex-col items-center">
+                            <span class="w-7 h-7 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center shrink-0">3</span>
+                            <div class="w-px flex-1 bg-slate-200 my-2"></div>
+                        </div>
+                        <div class="pb-4 flex-1">
+                            <h4 class="text-sm font-bold text-slate-900">Tahap 3 — Pratinjau &amp; Iterasi</h4>
+                            <p class="text-sm text-slate-600 mt-1">Jalankan/pratinjau hasil website di Gemini atau browser. Pastikan semua data wajib tampil lengkap, terbaca jelas, dan tombol kontak berfungsi. Lakukan minimal 1 kali penyempurnaan prompt jika diperlukan.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="flex gap-4">
+                        <div class="flex flex-col items-center">
+                            <span class="w-7 h-7 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center shrink-0">4</span>
+                            <div class="w-px flex-1 bg-slate-200 my-2"></div>
+                        </div>
+                        <div class="pb-4 flex-1">
+                            <h4 class="text-sm font-bold text-slate-900">Tahap 4 — Download File dalam Bentuk HTML</h4>
+                            <p class="text-sm text-slate-600 mt-1">
+                                Unduh/simpan hasil akhir dari Gemini dalam format <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">.html</code> (penamaan disarankan: <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">NamaLengkap_Kelas_NamaBisnis.html</code>), lalu buka di browser untuk memastikan tampil normal tanpa error.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step 5 -->
+                    <div class="flex gap-4">
+                        <div class="flex flex-col items-center">
+                            <span class="w-7 h-7 rounded-full bg-emerald-600 text-white text-xs font-bold flex items-center justify-center shrink-0">5</span>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="text-sm font-bold text-slate-900">Tahap 5 — Upload ke Portal Portofolio &amp; Submit Form LKPD</h4>
+                            <ul class="text-sm text-slate-600 mt-1.5 space-y-2">
+                                <li>• Upload file <code class="font-mono text-xs">.html</code> karya Anda ke <a href="https://portfolio.osisniba.my.id" target="_blank" class="text-emerald-700 font-medium hover:underline">https://portfolio.osisniba.my.id</a> atau langsung melalui portal aplikasi ini (<a href="/panel" target="_blank" class="text-emerald-700 font-medium hover:underline">/panel</a>) maupun form terintegrasi di bawah.</li>
+                                <li>• Isi dan kirimkan formulir jawaban LKPD di bawah ini sebagai bukti pengerjaan resmi.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- E. Rubrik Penilaian -->
+            <div id="rubrik" class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-[0_1px_2px_rgba(15,23,42,0.03)] scroll-mt-20">
+                <div class="px-6 sm:px-8 py-5 border-b border-slate-100 flex items-center justify-between gap-4">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-lg bg-amber-50 border border-amber-200 text-amber-700 text-xs font-bold flex items-center justify-center">E</span>
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900">Rubrik Penilaian</h3>
+                    </div>
+                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-slate-900 text-white">Total Skor = 100</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-slate-100 text-sm">
+                        <thead class="bg-slate-50/70">
+                            <tr>
+                                <th class="px-6 py-3 text-center text-[11px] font-semibold text-slate-500 uppercase tracking-wider w-14">No</th>
+                                <th class="px-6 py-3 text-left text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Aspek Penilaian</th>
+                                <th class="px-6 py-3 text-left text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Kriteria Penilaian</th>
+                                <th class="px-6 py-3 text-center text-[11px] font-semibold text-slate-500 uppercase tracking-wider w-28">Skor Maks</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <tr>
+                                <td class="px-6 py-3.5 text-center font-mono text-xs text-slate-500">1</td>
+                                <td class="px-6 py-3.5 font-semibold text-slate-900">Kelengkapan Data Bisnis Lokal</td>
+                                <td class="px-6 py-3.5 text-slate-600">Data usaha nyata lengkap (nama bisnis, produk/jasa, keunggulan/benefit, alamat &amp; kontak valid).</td>
+                                <td class="px-6 py-3.5 text-center font-mono font-bold text-slate-900">25</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-3.5 text-center font-mono text-xs text-slate-500">2</td>
+                                <td class="px-6 py-3.5 font-semibold text-slate-900">Kualitas Prompt &amp; Penggunaan Gemini</td>
+                                <td class="px-6 py-3.5 text-slate-600">Prompt terstruktur sesuai kebutuhan halaman web dan terdapat proses iterasi penyempurnaan.</td>
+                                <td class="px-6 py-3.5 text-center font-mono font-bold text-slate-900">20</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-3.5 text-center font-mono text-xs text-slate-500">3</td>
+                                <td class="px-6 py-3.5 font-semibold text-slate-900">Tampilan &amp; Fungsionalitas Website HTML</td>
+                                <td class="px-6 py-3.5 text-slate-600">Website rapi, desain menarik, keterbacaan &amp; estetika baik, responsif, kontak berfungsi.</td>
+                                <td class="px-6 py-3.5 text-center font-mono font-bold text-slate-900">30</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-3.5 text-center font-mono text-xs text-slate-500">4</td>
+                                <td class="px-6 py-3.5 font-semibold text-slate-900">Format File &amp; Ketepatan Pengumpulan</td>
+                                <td class="px-6 py-3.5 text-slate-600">File <code class="font-mono text-xs">.html</code> valid dapat dibuka normal dan berhasil diupload ke <code class="font-mono text-xs">https://portfolio.osisniba.my.id</code>.</td>
+                                <td class="px-6 py-3.5 text-center font-mono font-bold text-slate-900">25</td>
+                            </tr>
+                        </tbody>
+                        <tfoot class="bg-slate-50/80 border-t border-slate-200">
+                            <tr>
+                                <td colspan="3" class="px-6 py-3 text-right font-bold text-slate-700 text-xs uppercase tracking-wider">Total Skor Maksimal</td>
+                                <td class="px-6 py-3 text-center font-mono font-extrabold text-emerald-700 text-base">100</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Student Submission Form -->
+        <section id="form-lkpd" class="scroll-mt-20">
+            <div id="formCard" class="no-print bg-white rounded-2xl border border-slate-200/90 shadow-[0_1px_3px_rgba(15,23,42,0.04),0_12px_32px_rgba(15,23,42,0.04)] p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 mb-6 border-b border-slate-100">
+                    <div>
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-700">Formulir Pengumpulan Resmi</span>
+                        <h2 class="text-xl font-extrabold tracking-tight text-slate-900 mt-0.5">Kirim Jawaban LKPD Ujian Praktik</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">Semua kolom bertanda <span class="text-red-500 font-semibold">*</span> wajib diisi. Jawaban akan tersimpan langsung ke server sekolah.</p>
+                    </div>
+                    <a href="/panel" target="_blank" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors self-start sm:self-auto shrink-0">
+                        Buka Portal Upload (/panel)
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                        </svg>
+                    </a>
+                </div>
+
+                <form id="lkpdForm" class="space-y-8">
+                    <!-- A. Identitas Siswa -->
+                    <div class="space-y-4">
+                        <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                            A. Identitas Siswa
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="studentName" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                                    Nama Lengkap <span class="text-red-500">*</span>
+                                </label>
+                                <input type="text" id="studentName" name="studentName" required placeholder="Masukkan nama lengkap sesuai absen"
+                                    class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 bg-slate-50/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all">
+                            </div>
+                            <div>
+                                <label for="studentClass" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                                    Kelas <span class="text-red-500">*</span>
+                                </label>
+                                <select id="studentClass" name="studentClass" required
+                                    class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 bg-slate-50/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all">
+                                    <option value="" disabled selected>Pilih kelas Anda</option>
+                                    <option value="X PM">X PM</option>
+                                    <option value="X MPLB">X MPLB</option>
+                                    <option value="XI PM">XI PM</option>
+                                    <option value="XI MPLB">XI MPLB</option>
+                                    <option value="XII PM">XII PM</option>
+                                    <option value="XII MPLB">XII MPLB</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- B. Isian Tugas LKPD -->
+                    <div class="space-y-5 pt-6 border-t border-slate-100">
+                        <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                            B. Isian Tugas LKPD (Data Bisnis &amp; Hasil Karya)
+                        </h3>
+
+                        <div>
+                            <label for="businessName" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                                Nama Bisnis / Usaha <span class="text-red-500">*</span>
+                            </label>
+                            <input type="text" id="businessName" name="businessName" required placeholder="Contoh: Warung Kopi Niba / Laundry Bersih Jaya"
+                                class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 bg-slate-50/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all">
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="products" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                                    Produk / Jasa yang Ditawarkan <span class="text-red-500">*</span>
+                                </label>
+                                <textarea id="products" name="products" rows="4" required placeholder="Tuliskan produk/jasa beserta kisaran harga atau deskripsi singkatnya"
+                                    class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 bg-slate-50/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"></textarea>
+                            </div>
+                            <div>
+                                <label for="benefits" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                                    Keunggulan / Benefit Usaha <span class="text-red-500">*</span>
+                                </label>
+                                <textarea id="benefits" name="benefits" rows="4" required placeholder="Jelaskan kelebihan atau manfaat usaha ini bagi pelanggan sekitar"
+                                    class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 bg-slate-50/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"></textarea>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="addressContact" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                                Alamat Lengkap &amp; Kontak yang Bisa Dihubungi <span class="text-red-500">*</span>
+                            </label>
+                            <textarea id="addressContact" name="addressContact" rows="3" required placeholder="Alamat lengkap, nomor WhatsApp aktif, akun media sosial, dan jam buka"
+                                class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 bg-slate-50/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"></textarea>
+                        </div>
+
+                        <div>
+                            <label for="geminiPrompt" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                                Prompt Gemini yang Digunakan <span class="text-red-500">*</span>
+                            </label>
+                            <textarea id="geminiPrompt" name="geminiPrompt" rows="4" required placeholder="Tempelkan prompt utama yang Anda gunakan di Gemini untuk membuat website"
+                                class="w-full px-3.5 py-2.5 text-sm font-mono rounded-xl border border-slate-200 bg-slate-50/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all"></textarea>
+                        </div>
+
+                        <!-- Integrated HTML Upload + Preview + Direct Publish -->
+                        <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-4 sm:p-5 space-y-4">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                <div>
+                                    <label for="htmlFile" class="block text-xs font-bold uppercase tracking-wider text-slate-700">
+                                        10. Unggah File <code class="font-mono">.html</code> (Opsional / Pratinjau Lokal &amp; Publish Langsung)
+                                    </label>
+                                    <p class="text-xs text-slate-500 mt-0.5">Pratinjau file HTML Anda atau publikasikan langsung ke server portofolio ini tanpa pindah halaman.</p>
+                                </div>
+                                <button type="button" id="previewLocalBtn" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 shrink-0 transition-colors">
+                                    Pratinjau HTML
+                                </button>
+                            </div>
+
+                            <input type="file" id="htmlFile" accept=".html,.htm"
+                                class="w-full text-xs sm:text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-slate-900 file:text-white hover:file:bg-emerald-600 transition-all cursor-pointer bg-white border border-slate-200 rounded-xl">
+
+                            <!-- Direct Publish Box (shown when .html file selected) -->
+                            <div id="directPublishBox" class="hidden pt-3 border-t border-slate-200/80 space-y-3">
+                                <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-end">
+                                    <div class="flex-1">
+                                        <label for="publishSlug" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1">Custom URL Portofolio</label>
+                                        <div class="flex items-center rounded-xl border border-slate-200 bg-white overflow-hidden focus-within:ring-2 focus-within:ring-emerald-500/20 focus-within:border-emerald-500">
+                                            <span id="publishOriginPrefix" class="pl-3 pr-1 py-2 text-xs font-mono text-slate-400 whitespace-nowrap">/</span>
+                                            <input type="text" id="publishSlug" pattern="[a-zA-Z0-9-]+" placeholder="warung-kopi-budi"
+                                                class="w-full py-2 pr-3 text-xs sm:text-sm font-mono bg-transparent focus:outline-none">
+                                        </div>
+                                    </div>
+                                    <div class="sm:w-36">
+                                        <label for="publishPin" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-600 mb-1">PIN (Opsional)</label>
+                                        <input type="password" id="publishPin" maxlength="6" placeholder="••••••"
+                                            class="w-full px-3 py-2 text-xs sm:text-sm font-mono text-center rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500">
+                                    </div>
+                                    <button type="button" id="publishNowBtn"
+                                        class="px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white transition-colors shrink-0 h-[38px]">
+                                        Publish &amp; Isi Link Otomatis
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="htmlFilename" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                                    Nama File HTML yang Diunduh dari Gemini <span class="text-red-500">*</span>
+                                </label>
+                                <input type="text" id="htmlFilename" name="htmlFilename" required placeholder="Contoh: Budi_XI_PM_WarungKopi.html"
+                                    class="w-full px-3.5 py-2.5 text-sm font-mono rounded-xl border border-slate-200 bg-slate-50/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all">
+                            </div>
+                            <div>
+                                <label for="portfolioUrl" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                                    Link / Bukti Upload di https://portfolio.osisniba.my.id <span class="text-red-500">*</span>
+                                </label>
+                                <input type="text" id="portfolioUrl" name="portfolioUrl" required placeholder="Tempelkan URL hasil upload portofolio atau keterangan status upload"
+                                    class="w-full px-3.5 py-2.5 text-sm font-mono rounded-xl border border-slate-200 bg-slate-50/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <p class="text-xs text-slate-500">Pastikan seluruh data sudah benar sebelum dikirim.</p>
+                        <button type="submit" id="submitLkpdBtn"
+                            class="px-6 py-3 rounded-xl bg-slate-900 hover:bg-emerald-600 disabled:opacity-60 text-white text-sm font-semibold shadow-sm hover:shadow transition-all inline-flex items-center justify-center gap-2">
+                            <svg id="submitSpinner" class="hidden animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+                            </svg>
+                            <span id="submitBtnText">Kirim Jawaban LKPD</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Submission Confirmation Summary Card -->
+            <div id="summaryCard" class="hidden bg-white rounded-2xl border border-emerald-200 shadow-[0_1px_3px_rgba(15,23,42,0.04),0_12px_32px_rgba(16,185,129,0.08)] p-6 sm:p-8 print-only-full">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-11 h-11 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center shrink-0">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-700">Bukti Pengumpulan LKPD</span>
+                            <h2 class="text-xl font-extrabold text-slate-900">Jawaban Berhasil Dikirim</h2>
+                            <p id="summaryTimestamp" class="text-xs font-mono text-slate-500 mt-0.5"></p>
+                        </div>
+                    </div>
+                    <span id="summaryIdBadge" class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-slate-100 text-slate-700 self-start sm:self-auto"></span>
+                </div>
+
+                <div id="summaryGrid" class="py-6 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm"></div>
+
+                <div class="no-print pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" id="downloadTxtBtn" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors">
+                            Unduh Bukti (.txt)
+                        </button>
+                        <button type="button" id="downloadJsonBtn" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors">
+                            Unduh Jawaban (.json)
+                        </button>
+                        <button type="button" onclick="window.print()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-emerald-600 text-white transition-colors">
+                            Cetak / Simpan PDF
+                        </button>
+                    </div>
+                    <button type="button" id="resetSubmissionBtn" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-emerald-700 hover:bg-emerald-50 transition-colors">
+                        Isi Ulang / Kirim Baru
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Local HTML Preview Modal -->
+    <div id="localPreviewModal" class="no-print fixed inset-0 z-50 hidden" role="dialog" aria-modal="true">
+        <div class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs" onclick="closeLocalPreview()"></div>
+        <div class="fixed inset-0 z-10 flex items-center justify-center p-3 sm:p-6">
+            <div class="w-full max-w-5xl h-[85vh] bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden flex flex-col">
+                <div class="px-4 py-3 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
+                    <span id="localPreviewTitle" class="text-xs sm:text-sm font-mono font-medium text-slate-700 truncate">Pratinjau File HTML</span>
+                    <button type="button" onclick="closeLocalPreview()" class="text-slate-400 hover:text-slate-700 p-1.5 rounded-lg hover:bg-slate-200/70">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+                <iframe id="localPreviewFrame" class="flex-1 w-full border-0 bg-white" title="Local HTML Preview"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Toast -->
+    <div id="toastContainer" class="no-print fixed top-5 left-1/2 -translate-x-1/2 z-50 hidden">
+        <div id="toastContent" class="flex items-center gap-3 px-4 py-3 rounded-2xl shadow-lg border backdrop-blur-md">
+            <div id="toastIcon" class="inline-flex items-center justify-center shrink-0 w-7 h-7 rounded-lg"></div>
+            <div id="toastMessage" class="text-xs sm:text-sm font-medium pr-1"></div>
+        </div>
+    </div>
+
+    <script>
+        let localHtmlContent = '';
+        let lastSubmittedData = null;
+
+        document.getElementById('publishOriginPrefix').textContent = `${window.location.host}/`;
+
+        // Copy prompt template
+        document.getElementById('copyPromptTemplateBtn').addEventListener('click', async function() {
+            const text = document.getElementById('promptTemplateText').textContent.trim();
+            try {
+                await navigator.clipboard.writeText(text);
+                this.textContent = 'Tersalin!';
+                setTimeout(() => { this.textContent = 'Salin Contoh Prompt'; }, 1800);
+            } catch {
+                showToast('Gagal menyalin contoh prompt.', 'error');
+            }
+        });
+
+        // File input + preview + slug suggestion
+        const htmlFileInput = document.getElementById('htmlFile');
+        const previewLocalBtn = document.getElementById('previewLocalBtn');
+        const directPublishBox = document.getElementById('directPublishBox');
+        const htmlFilenameInput = document.getElementById('htmlFilename');
+        const publishSlugInput = document.getElementById('publishSlug');
+
+        function slugify(str) {
+            return String(str || '')
+                .toLowerCase()
+                .replace(/\.html?$/i, '')
+                .replace(/[^a-z0-9]+/g, '-')
+                .replace(/^-+|-+$/g, '')
+                .slice(0, 40);
+        }
+
+        htmlFileInput.addEventListener('change', (e) => {
+            const file = e.target.files?.[0];
+            if (!file) {
+                localHtmlContent = '';
+                previewLocalBtn.classList.add('hidden');
+                directPublishBox.classList.add('hidden');
+                return;
+            }
+            const lower = file.name.toLowerCase();
+            if (!lower.endsWith('.html') && !lower.endsWith('.htm')) {
+                showToast('Harap pilih file berekstensi .html atau .htm', 'error');
+                htmlFileInput.value = '';
+                return;
+            }
+            if (!htmlFilenameInput.value.trim()) {
+                htmlFilenameInput.value = file.name;
+            }
+            if (!publishSlugInput.value.trim()) {
+                publishSlugInput.value = slugify(document.getElementById('businessName').value || file.name);
+            }
+
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                localHtmlContent = ev.target.result;
+                previewLocalBtn.classList.remove('hidden');
+                directPublishBox.classList.remove('hidden');
+                document.getElementById('localPreviewTitle').textContent = `Pratinjau Lokal — ${file.name}`;
+                showToast('File HTML siap dipratinjau atau dipublikasikan.', 'success');
+            };
+            reader.readAsText(file);
+        });
+
+        previewLocalBtn.addEventListener('click', () => {
+            if (!localHtmlContent) return;
+            document.getElementById('localPreviewFrame').srcdoc = localHtmlContent;
+            document.getElementById('localPreviewModal').classList.remove('hidden');
+        });
+
+        function closeLocalPreview() {
+            document.getElementById('localPreviewModal').classList.add('hidden');
+            document.getElementById('localPreviewFrame').srcdoc = '';
+        }
+
+        // Direct publish integration with /api/upload
+        const publishNowBtn = document.getElementById('publishNowBtn');
+        publishNowBtn.addEventListener('click', async () => {
+            const file = htmlFileInput.files?.[0];
+            const studentName = document.getElementById('studentName').value.trim() || 'Siswa NIBA';
+            const slug = publishSlugInput.value.trim();
+            const pin = document.getElementById('publishPin').value.trim();
+
+            if (!file) {
+                showToast('Pilih file .html terlebih dahulu.', 'error');
+                return;
+            }
+            if (!/^[a-zA-Z0-9-]+$/.test(slug)) {
+                showToast('Custom URL hanya boleh huruf, angka, dan tanda hubung (-).', 'error');
+                publishSlugInput.focus();
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('studentName', studentName);
+            formData.append('customUrl', slug);
+            formData.append('htmlFile', file);
+            if (pin) {
+                formData.append('lockUrl', 'true');
+                formData.append('pin', pin);
+            }
+
+            publishNowBtn.disabled = true;
+            publishNowBtn.textContent = 'Mengunggah...';
+            try {
+                const res = await fetch('/api/upload', { method: 'POST', body: formData });
+                const data = await res.json();
+                if (res.ok) {
+                    const publishedUrl = `${window.location.origin}/${slug}`;
+                    document.getElementById('portfolioUrl').value = publishedUrl;
+                    showToast(`Berhasil dipublikasikan ke /${slug}!`, 'success');
+                } else {
+                    showToast(data.message || 'Gagal mempublikasikan file HTML.', 'error');
+                }
+            } catch {
+                showToast('Gagal terhubung ke server upload.', 'error');
+            } finally {
+                publishNowBtn.disabled = false;
+                publishNowBtn.textContent = 'Publish & Isi Link Otomatis';
+            }
+        });
+
+        // LKPD Form submission -> POST /api/lkpd
+        const lkpdForm = document.getElementById('lkpdForm');
+        const submitLkpdBtn = document.getElementById('submitLkpdBtn');
+        const submitSpinner = document.getElementById('submitSpinner');
+        const submitBtnText = document.getElementById('submitBtnText');
+
+        lkpdForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const payload = {
+                student_name: document.getElementById('studentName').value.trim(),
+                student_class: document.getElementById('studentClass').value.trim(),
+                business_name: document.getElementById('businessName').value.trim(),
+                products: document.getElementById('products').value.trim(),
+                benefits: document.getElementById('benefits').value.trim(),
+                address_contact: document.getElementById('addressContact').value.trim(),
+                gemini_prompt: document.getElementById('geminiPrompt').value.trim(),
+                html_filename: document.getElementById('htmlFilename').value.trim(),
+                portfolio_url: document.getElementById('portfolioUrl').value.trim(),
+            };
+
+            submitLkpdBtn.disabled = true;
+            submitSpinner.classList.remove('hidden');
+            submitBtnText.textContent = 'Mengirim Jawaban...';
+
+            try {
+                const res = await fetch('/api/lkpd', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload),
+                });
+                const result = await res.json();
+
+                if (!res.ok) {
+                    showToast(result.message || 'Gagal mengirim jawaban LKPD.', 'error');
+                    return;
+                }
+
+                lastSubmittedData = {
+                    id: result.id || '-',
+                    submitted_at: new Date().toISOString(),
+                    ...payload,
+                };
+                renderSummaryCard(lastSubmittedData);
+                showToast('Jawaban LKPD berhasil disimpan ke server!', 'success');
+            } catch {
+                showToast('Gagal terhubung ke server.', 'error');
+            } finally {
+                submitLkpdBtn.disabled = false;
+                submitSpinner.classList.add('hidden');
+                submitBtnText.textContent = 'Kirim Jawaban LKPD';
+            }
+        });
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function renderSummaryCard(data) {
+            document.getElementById('formCard').classList.add('hidden');
+            const summaryCard = document.getElementById('summaryCard');
+            summaryCard.classList.remove('hidden');
+
+            document.getElementById('summaryIdBadge').textContent = `ID Kiriman: #${data.id}`;
+            document.getElementById('summaryTimestamp').textContent = `Dikirim pada ${new Date(data.submitted_at).toLocaleString('id-ID')}`;
+
+            const items = [
+                ['Nama Lengkap', data.student_name],
+                ['Kelas', data.student_class],
+                ['Nama Bisnis / Usaha', data.business_name],
+                ['Nama File HTML', data.html_filename],
+                ['Link / Bukti Portofolio', data.portfolio_url],
+                ['Produk / Jasa yang Ditawarkan', data.products],
+                ['Keunggulan / Benefit Usaha', data.benefits],
+                ['Alamat Lengkap & Kontak', data.address_contact],
+                ['Prompt Gemini yang Digunakan', data.gemini_prompt],
+            ];
+
+            const grid = document.getElementById('summaryGrid');
+            grid.innerHTML = items.map(([label, val], idx) => {
+                const spanFull = idx >= 4 ? 'sm:col-span-2' : '';
+                const isUrl = idx === 4 && /^https?:\/\//i.test(val);
+                const renderedVal = isUrl
+                    ? `<a href="${escapeHtml(val)}" target="_blank" class="font-mono text-emerald-700 hover:underline break-all">${escapeHtml(val)}</a>`
+                    : `<div class="text-slate-800 whitespace-pre-wrap break-words">${escapeHtml(val)}</div>`;
+                return `
+                    <div class="${spanFull} rounded-xl bg-slate-50 border border-slate-200/80 p-3.5">
+                        <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">${escapeHtml(label)}</div>
+                        ${renderedVal}
+                    </div>
+                `;
+            }).join('');
+
+            summaryCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function downloadFile(filename, content, mimeType) {
+            const blob = new Blob([content], { type: mimeType });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+        }
+
+        document.getElementById('downloadTxtBtn').addEventListener('click', () => {
+            if (!lastSubmittedData) return;
+            const d = lastSubmittedData;
+            const txt = [
+                'BUKTI PENGUMPULAN LKPD — UJIAN PRAKTIK KODING & KECERDASAN ARTIFISIAL',
+                'SMK NIBA Business School Bogor — SAS Ganjil 2026/2027',
+                '====================================================================',
+                `ID Kiriman       : #${d.id}`,
+                `Waktu Kirim      : ${new Date(d.submitted_at).toLocaleString('id-ID')}`,
+                `Nama Lengkap     : ${d.student_name}`,
+                `Kelas            : ${d.student_class}`,
+                `Nama Bisnis      : ${d.business_name}`,
+                `Nama File HTML   : ${d.html_filename}`,
+                `Link Portofolio  : ${d.portfolio_url}`,
+                '',
+                '--- Produk / Jasa ---',
+                d.products,
+                '',
+                '--- Keunggulan / Benefit ---',
+                d.benefits,
+                '',
+                '--- Alamat & Kontak ---',
+                d.address_contact,
+                '',
+                '--- Prompt Gemini ---',
+                d.gemini_prompt,
+            ].join('\n');
+            downloadFile(`LKPD_${slugify(d.student_name)}_${slugify(d.student_class)}.txt`, txt, 'text/plain;charset=utf-8');
+        });
+
+        document.getElementById('downloadJsonBtn').addEventListener('click', () => {
+            if (!lastSubmittedData) return;
+            const d = lastSubmittedData;
+            downloadFile(`LKPD_${slugify(d.student_name)}_${slugify(d.student_class)}.json`, JSON.stringify(d, null, 2), 'application/json;charset=utf-8');
+        });
+
+        document.getElementById('resetSubmissionBtn').addEventListener('click', () => {
+            lkpdForm.reset();
+            localHtmlContent = '';
+            previewLocalBtn.classList.add('hidden');
+            directPublishBox.classList.add('hidden');
+            document.getElementById('summaryCard').classList.add('hidden');
+            document.getElementById('formCard').classList.remove('hidden');
+            document.getElementById('form-lkpd').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !document.getElementById('localPreviewModal').classList.contains('hidden')) {
+                closeLocalPreview();
+            }
+        });
+
+        // Toast helper
+        const toastContainer = document.getElementById('toastContainer');
+        const toastContent = document.getElementById('toastContent');
+        const toastIcon = document.getElementById('toastIcon');
+        const toastMessage = document.getElementById('toastMessage');
+        let toastTimeout;
+
+        function showToast(message, type = 'success') {
+            clearTimeout(toastTimeout);
+            toastMessage.textContent = message;
+            if (type === 'success') {
+                toastContent.className = 'flex items-center gap-3 px-4 py-3 rounded-2xl shadow-lg border bg-white/95 border-emerald-200 text-slate-800 backdrop-blur-md';
+                toastIcon.className = 'inline-flex items-center justify-center shrink-0 w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600';
+                toastIcon.innerHTML = '<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>';
+            } else {
+                toastContent.className = 'flex items-center gap-3 px-4 py-3 rounded-2xl shadow-lg border bg-white/95 border-red-200 text-slate-800 backdrop-blur-md';
+                toastIcon.className = 'inline-flex items-center justify-center shrink-0 w-7 h-7 rounded-lg bg-red-50 text-red-600';
+                toastIcon.innerHTML = '<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>';
+            }
+            toastContainer.classList.remove('hidden', 'toast-leave');
+            toastContainer.classList.add('toast-enter');
+            toastTimeout = setTimeout(() => {
+                toastContainer.classList.remove('toast-enter');
+                toastContainer.classList.add('toast-leave');
+                setTimeout(() => toastContainer.classList.add('hidden'), 180);
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
